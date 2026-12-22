@@ -11,12 +11,12 @@ Plugins for AI coding agents from [Vero Security](https://vero.security).
 **Claude Code:** in a session, run:
 
 ```
-/plugin marketplace add verosecurity/agent-plugins
+/plugin marketplace add verosecurity/agent-security-plugins
 /plugin install vero-agent-security@verosecurity
 ```
 
 From a downloaded copy of this repo, put its folder's path in place of
-`verosecurity/agent-plugins`.
+`verosecurity/agent-security-plugins`.
 
 Then start a new session. The skills appear as `/vero-agent-security:<skill>`.
 

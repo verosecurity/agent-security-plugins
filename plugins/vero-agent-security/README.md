@@ -34,12 +34,12 @@ The last three then rerun the review's checks on their change, locally.
 **Claude Code:** in a session, run:
 
 ```
-/plugin marketplace add verosecurity/agent-plugins
+/plugin marketplace add verosecurity/agent-security-plugins
 /plugin install vero-agent-security@verosecurity
 ```
 
 From a downloaded copy of the repo, put its folder's path in place of
-`verosecurity/agent-plugins`.
+`verosecurity/agent-security-plugins`.
 
 Then start a new session. The skills appear as `/vero-agent-security:<skill>`.
 
