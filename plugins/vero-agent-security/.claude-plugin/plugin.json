@@ -1,0 +1,13 @@
+{
+  "name": "vero-agent-security",
+  "version": "1.2.1",
+  "description": "Checks your AI agents' security setup, and adds MCP servers, skills and permission rules the safe way.",
+  "author": {
+    "name": "Vero Security"
+  },
+  "repository": "https://github.com/verosecurity/agent-plugins",
+  "license": "Apache-2.0",
+  "network": {
+    "hosts": ["api.osv.dev", "services.nvd.nist.gov"]
+  }
+}

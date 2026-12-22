@@ -1,0 +1,16 @@
+{
+  "name": "verosecurity",
+  "owner": {
+    "name": "Vero Security"
+  },
+  "metadata": {
+    "description": "Security plugins for AI coding agents from Vero Security."
+  },
+  "plugins": [
+    {
+      "name": "vero-agent-security",
+      "source": "./plugins/vero-agent-security",
+      "description": "Checks your AI agents' security setup, and adds MCP servers, skills and permission rules the safe way."
+    }
+  ]
+}

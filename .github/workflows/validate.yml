@@ -1,0 +1,32 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      # The latest Claude Code on purpose: the point is to fail here when Claude Code tightens a rule,
+      # before users or the directory see it.
+      - name: Install Claude Code
+        run: |
+          npm install --global --prefix "$RUNNER_TEMP/claude-cli" @anthropic-ai/claude-code@latest
+          echo "$RUNNER_TEMP/claude-cli/bin" >> "$GITHUB_PATH"
+      - run: claude --version
+      # --strict fails on warnings too. --profile directory applies only to a plugin folder.
+      - name: Validate the marketplace
+        run: claude plugin validate . --strict
+      - name: Validate each plugin against the directory's rules
+        run: |
+          for plugin in plugins/*/; do
+            claude plugin validate "$plugin" --strict --profile directory
+          done
