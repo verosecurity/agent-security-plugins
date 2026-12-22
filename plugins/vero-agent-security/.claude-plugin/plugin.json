@@ -5,7 +5,7 @@
   "author": {
     "name": "Vero Security"
   },
-  "repository": "https://github.com/verosecurity/agent-plugins",
+  "repository": "https://github.com/verosecurity/agent-security-plugins",
   "license": "Apache-2.0",
   "network": {
     "hosts": ["api.osv.dev", "services.nvd.nist.gov"]
