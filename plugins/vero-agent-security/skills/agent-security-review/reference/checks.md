@@ -33,14 +33,14 @@ References like `${VAR}` are fine.
    In Claude Code: `claude mcp remove <name> -s user`, then `claude mcp add --transport http <name> <url>`.
    The agent asks you to sign in the first time.
 
-2. **Otherwise,** keep the key in your shell profile (`export GITHUB_TOKEN=...` in
-   `~/.zshrc`) and reference it. The syntax differs per agent:
-   - Claude Code (`~/.claude.json`, `.mcp.json`): `"GITHUB_TOKEN": "${GITHUB_TOKEN}"`
-   - Cursor (`mcp.json`): `"GITHUB_TOKEN": "${env:GITHUB_TOKEN}"`
-   - VS Code / Copilot (`mcp.json`): `"${env:GITHUB_TOKEN}"`, or an `inputs` entry of type
+2. **Otherwise,** keep the key in a variable in your shell profile (`export <VAR>=...` in
+   `~/.zshrc`) and reference it, where `<NAME>` is the variable the server expects:
+   - Claude Code (`~/.claude.json`, `.mcp.json`): `"<NAME>": "${<VAR>}"`
+   - Cursor (`mcp.json`): `"<NAME>": "${env:<VAR>}"`
+   - VS Code / Copilot (`mcp.json`): `"${env:<VAR>}"`, or an `inputs` entry of type
      `promptString` with `"password": true`
-   - Codex (`config.toml`): remove the key from `env` and add `env_vars = ["GITHUB_TOKEN"]`.
-     For HTTP servers, use `bearer_token_env_var = "GITHUB_TOKEN"`.
+   - Codex (`config.toml`): remove the key from `env` and add `env_vars = ["<NAME>"]`.
+     For HTTP servers, use `bearer_token_env_var = "<VAR>"`.
 3. **Then rotate the key:** create a new one at the vendor and delete the old one.
 
 For a settings `env` value: move it to your shell profile and rotate it. For a
