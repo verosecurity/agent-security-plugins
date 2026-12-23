@@ -56,9 +56,9 @@ Skip this with sign-in.
   don't repeat it or use it. Tell them to rotate it (make a new one at the vendor) once the
   server works, since it is now in the chat history.
 - **VS Code:** use the password prompt in step 3. VS Code keeps the key itself.
-- **Other agents:** the user adds `export DOCS_API_KEY=...` to `~/.zshrc` (or `~/.bashrc`;
-  on Windows, `setx DOCS_API_KEY ...`) in their own editor, then restarts the agent. The
-  config only references the variable. Name it after the service, and avoid names other
+- **Other agents:** the user adds `export <VAR>=...` to `~/.zshrc` (or `~/.bashrc`;
+  on Windows, `setx <VAR> ...`) in their own editor, then restarts the agent. The
+  config only references the variable. Name `<VAR>` after the service, and avoid names other
   tools use, such as `GITHUB_TOKEN` or `NPM_TOKEN`.
 - Add servers for the user (Claude Code `-s user`, `~/.cursor/mcp.json`), not in a project
   file such as `.mcp.json`, which gets committed.
@@ -82,17 +82,17 @@ because the file has comments, give the user the lines it printed to paste in. D
 - Sign-in: `claude mcp add -s user --transport http linear https://mcp.linear.app/mcp`.
   The user then runs `/mcp` and signs in.
 - Key in a header (single quotes keep the reference):
-  `claude mcp add -s user --transport http docs https://mcp.example.com/mcp --header 'Authorization: Bearer ${DOCS_API_KEY}'`
+  `claude mcp add -s user --transport http docs https://mcp.example.com/mcp --header 'Authorization: Bearer ${<VAR>}'`
 - Package with a key (name before `-e`):
-  `claude mcp add -s user docs -e 'DOCS_API_KEY=${DOCS_API_KEY}' -- npx -y @vendor/mcp-server`
+  `claude mcp add -s user docs -e '<NAME>=${<VAR>}' -- npx -y @vendor/mcp-server`
 
 **Cursor** (`~/.cursor/mcp.json`, key `mcpServers`): `{"url": "https://mcp.linear.app/mcp"}`.
-Cursor asks the user to sign in. With a key: `"headers": {"Authorization": "Bearer ${env:DOCS_API_KEY}"}`,
-or `"env": {"DOCS_API_KEY": "${env:DOCS_API_KEY}"}` for a package.
+Cursor asks the user to sign in. With a key: `"headers": {"Authorization": "Bearer ${env:<VAR>}"}`,
+or `"env": {"<NAME>": "${env:<VAR>}"}` for a package.
 
 **Codex** (`~/.codex/config.toml`): `codex mcp add linear --url https://mcp.linear.app/mcp`,
 then the user runs `codex mcp login linear`. With a key, under `[mcp_servers.<name>]` use
-`bearer_token_env_var = "DOCS_API_KEY"` for a URL, or `env_vars = ["DOCS_API_KEY"]` for a
+`bearer_token_env_var = "<VAR>"` for a URL, or `env_vars = ["<NAME>"]` for a
 package. Never an `env` table with the key in it.
 
 **VS Code / GitHub Copilot** (user `mcp.json`, key `servers`): `{"type": "http", "url": "https://mcp.linear.app/mcp"}`.
