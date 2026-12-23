@@ -6,6 +6,5 @@
     "name": "Vero Security"
   },
   "repository": "https://github.com/verosecurity/agent-security-plugins",
-  "license": "Apache-2.0",
-  "icon": "./.claude-plugin/icon.png"
+  "license": "Apache-2.0"
 }
