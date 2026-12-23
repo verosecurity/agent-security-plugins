@@ -32,7 +32,7 @@ Codex, only the read-only ones (see step 2).
 | reach other machines        | `ssh`, `scp`, `nc`                                    |
 | use the cloud or databases  | `aws`, `gcloud`, `kubectl`, `psql`                    |
 | change agent settings       | `claude mcp add`, `codex mcp add`                     |
-| read credential files       | `Read(~/.ssh/**)`, `Read(~/.aws/**)`, `Read(**/.env)` |
+| read credential files       | `~/.ssh`, `~/.aws`, `.env` files                      |
 
 A broad rule covers everything under it: `Bash(python3 *)` also allows
 `python3 -m pip install`, and `Bash(git *)` also allows `git push --force`.

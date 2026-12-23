@@ -1,6 +1,6 @@
 {
   "name": "vero-agent-security",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Checks your AI agents' security setup, and adds MCP servers, skills and permission rules the safe way.",
   "author": {
     "name": "Vero Security"

@@ -13,7 +13,7 @@ Read only the section for the issue you are fixing.
 
 **It flags:** known key formats (GitHub, OpenAI, Slack, AWS...), long random-looking values
 (not plain words) under names like `*_TOKEN`, `*_API_KEY` or `--api-key`, and `Authorization` headers.
-References like `${VAR}` are fine.
+A reference to an environment variable is fine.
 
 **Can it wait?** No. Fix this first.
 
@@ -34,13 +34,8 @@ References like `${VAR}` are fine.
    The agent asks you to sign in the first time.
 
 2. **Otherwise,** keep the key in a variable in your shell profile (`export <VAR>=...` in
-   `~/.zshrc`) and reference it, where `<NAME>` is the variable the server expects:
-   - Claude Code (`~/.claude.json`, `.mcp.json`): `"<NAME>": "${<VAR>}"`
-   - Cursor (`mcp.json`): `"<NAME>": "${env:<VAR>}"`
-   - VS Code / Copilot (`mcp.json`): `"${env:<VAR>}"`, or an `inputs` entry of type
-     `promptString` with `"password": true`
-   - Codex (`config.toml`): remove the key from `env` and add `env_vars = ["<NAME>"]`.
-     For HTTP servers, use `bearer_token_env_var = "<VAR>"`.
+   `~/.zshrc`) and reference it from the config. The syntax for each agent is in
+   `key-variables.md`, beside this file.
 3. **Then rotate the key:** create a new one at the vendor and delete the old one.
 
 For a settings `env` value: move it to your shell profile and rotate it. For a
